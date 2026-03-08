@@ -1,0 +1,106 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: PROJECT_NAME   #工程名字,变量
+  namespace: NAMESPACE #命名空间变量
+  labels:
+    app: PROJECT_NAME  #工程变量
+    tier: backend
+spec:
+  replicas: REPLICAS  #副本数变量
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1        #滚动更新中最多超过预期值的 pod数
+      maxUnavailable: 0  #滚动更新中最多不可用的 pod数
+  minReadySeconds: TIME  #容器启动到应用正常提供服务时间变量
+  selector:
+    matchLabels:
+      app: PROJECT_NAME #工程变量
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: PROJECT_NAME #工程变量
+        tier: backend
+        idc: xiangyun
+        project: ewan-k8s-test
+    spec:
+      containers:
+      - name: PROJECT_NAME #工程变量
+        image: REGISTRY_DIR/PROJECT_NAME #镜像仓库地址变量
+        imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: REQUEST_CPU  #CPU申请变量
+            memory: REQUEST_MEM  #内存申请变量
+            #ephemeral-storage: REQUEST_DISK #磁盘申请变量
+          limits:
+            cpu: LIMITS_CPU  #CPU限制变量
+            memory: LIMITS_MEM  #内存限制变量
+            #ephemeral-storage: LIMITS_DISK #磁盘限制变量
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: ENV
+          value: "production"
+#        command:
+#          - "/bin/bash"
+#          - "-c"
+#          - |
+        command: ["/bin/bash", "-c", "chmod +x /data/scripts/start.sh && /data/scripts/start.sh"]
+        ports:
+        - containerPort: PORT #工程监听端口变量
+
+        #readinessProbe:    #就绪探针
+        #  httpGet:
+        #    scheme: HTTP
+        #    path: /TAG
+        #    port: PORT
+        #  initialDelaySeconds: TIME  #用来表示初始化延迟的时间，也就是告诉监测从多久之后开始运行，单位是秒
+        #  timeoutSeconds: 1          #用来表示监测的超时时间，如果超过这个时长后，则认为监测失败
+        #  periodSeconds: 5           #检测的间隔时间,kubernetes每隔一段时间会检测一次,默认为10秒,最小为1秒
+        #livenessProbe:     #可用性探针
+        #  tcpSocket:
+        #    port: PORT
+        #  initialDelaySeconds: TIME  #用来表示初始化延迟的时间，也就是告诉监测从多久之后开始运行，单位是秒
+        #  timeoutSeconds: 1          #用来表示监测的超时时间，如果超过这个时长后，则认为监测失败
+        #  periodSeconds: 5           #检测的间隔时间,kubernetes每隔一段时间会检测一次,默认为10秒,最小为1秒
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: PROJECT_NAME #工程变量
+  namespace: NAMESPACE #命名空间变量
+  labels:
+    app: PROJECT_NAME #工程变量
+    tier: backend
+spec:
+  selector:
+    app: PROJECT_NAME #工程变量
+    tier: backend
+  ports:
+  - port: PORT #工程监听端口变量
+    name: k8s-backend
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: PROJECT_NAME #工程变量
+  namespace: NAMESPACE #命名空间变量
+  labels:
+    app: PROJECT_NAME #工程变量
+    tier: backend
+spec:
+  selector:
+    app: PROJECT_NAME #工程变量
+    tier: backend
+  ports:
+  - port: PORT #工程监听端口变量
+    name: k8s-backend

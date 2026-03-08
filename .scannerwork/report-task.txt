@@ -1,0 +1,6 @@
+projectKey=cs
+serverUrl=http://qa-sonar.ewan.cn
+serverVersion=8.9.1.44547
+dashboardUrl=http://qa-sonar.ewan.cn/dashboard?id=cs
+ceTaskId=AYsc50EZLQlaHValujch
+ceTaskUrl=http://qa-sonar.ewan.cn/api/ce/task?id=AYsc50EZLQlaHValujch

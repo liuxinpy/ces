@@ -1,0 +1,311 @@
+[33mcommit eeb07fad17afaa08c0f6a07fcf4d9be68b1fce5b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31mQAPlatform/master[m[33m)[m
+Author: fulage <fulage@ewan.cn>
+Date:   Wed Nov 27 17:47:57 2024 +0800
+
+    打印日志记录
+
+[33mcommit 511c0048471dbff1bcc35c0c5c0f0240800bd240[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 26 16:13:42 2024 +0800
+
+    666
+
+[33mcommit 7ce507d0d93ddd4c82f5c073ea49bced8c5f1228[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 26 12:14:10 2024 +0800
+
+    555
+
+[33mcommit 0f562c5e315b3503cc8ee980535b58617a188b73[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 26 12:06:25 2024 +0800
+
+    444
+
+[33mcommit 028d29ff25d080a1017e17aaac9b81c92d719b2f[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 25 19:36:14 2024 +0800
+
+    333
+
+[33mcommit e73622041582565d0bce39fd50f062487c0c617a[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 25 19:32:31 2024 +0800
+
+    22
+
+[33mcommit 3ae4c3c29f676bf7026dfcac0a020b9fa404239f[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 25 17:45:21 2024 +0800
+
+    111
+
+[33mcommit 53f12a66a7926c67359542891a749d832a712540[m
+Author: fulage <fulage@ewan.cn>
+Date:   Fri Nov 22 09:43:52 2024 +0800
+
+    增加src1
+
+[33mcommit eeb49e665c1af3597e9acc5997268ad7ca0ce26f[m
+Author: fulage <fulage@ewan.cn>
+Date:   Fri Nov 22 09:41:58 2024 +0800
+
+    增加src
+
+[33mcommit 040d0274bec79eac321d755a5fc54651abe0756b[m
+Author: fulage <fulage@ewan.cn>
+Date:   Wed Nov 20 19:55:12 2024 +0800
+
+    增加超时时间为5秒
+
+[33mcommit f3114adcd5b75c296e48a9a70d860eb327775fbf[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 18 09:34:43 2024 +0800
+
+    提交70
+
+[33mcommit b2fefbab35065bdf831447a3fff7e7b812996326[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 18 09:31:11 2024 +0800
+
+    提交69
+
+[33mcommit ec3d4a135c44f2f7de05981071dbf4061def564d[m
+Author: fulage <fulage@ewan.cn>
+Date:   Fri Nov 15 18:22:41 2024 +0800
+
+    提交68
+
+[33mcommit 3139683f42c1bb28d51ae6d3a180b33268a9148e[m
+Author: fulage <fulage@ewan.cn>
+Date:   Fri Nov 15 17:47:53 2024 +0800
+
+    提交67
+
+[33mcommit 026cb027274ba75ad8f9e71116170d9b0ce27757[m
+Author: fulage <fulage@ewan.cn>
+Date:   Fri Nov 15 17:05:44 2024 +0800
+
+    提交66
+
+[33mcommit 8b16a60d4211612a7a494cc9980296fd07a1ce85[m
+Author: fulage <fulage@ewan.cn>
+Date:   Fri Nov 15 16:46:25 2024 +0800
+
+    提交65
+
+[33mcommit 186be76479741ffa6c26f700a7ede93fcfa4d112[m
+Author: fulage <fulage@ewan.cn>
+Date:   Fri Nov 15 16:42:28 2024 +0800
+
+    提交64
+
+[33mcommit 6adea145d0e2bdee77b8992a85779b1b9bdf5be9[m
+Merge: f1204d4 a4aa337
+Author: fulage <fulage@ewan.cn>
+Date:   Wed Nov 13 18:17:11 2024 +0800
+
+    Merge branch 'master' of gitlab.yiwangame.cn:testcode/qa-platform
+
+[33mcommit f1204d4e08781f25948a82bed76df90972d7b5c0[m
+Author: fulage <fulage@ewan.cn>
+Date:   Wed Nov 13 18:15:25 2024 +0800
+
+    提交63
+
+[33mcommit a4aa337c0ee17c646128e8e8c4ce3d60b0021773[m
+Merge: 4897ee2 3b936f4
+Author: da zhuang <dazhuang@ewan.cn>
+Date:   Thu Nov 7 08:47:33 2024 +0000
+
+    Merge branch 'process_check_new' into 'master'
+    
+    检查优化1107-优化日志获取
+    
+    See merge request testcode/qa-platform!95
+
+[33mcommit 3b936f40a885fd81edb6717074f6616ae89b2e14[m
+Author: dazhuang <dazhuang@ewan.cn>
+Date:   Thu Nov 7 16:17:02 2024 +0800
+
+    检查优化1107-优化日志获取
+
+[33mcommit 4897ee265fd997386565db94b937942363e3ad68[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 5 18:14:20 2024 +0800
+
+    提交62
+
+[33mcommit 35680680791c9ec846b5cd85e69d32f7d47c96a5[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 5 17:16:37 2024 +0800
+
+    提交61
+
+[33mcommit 2aab1f58264812ac9573bac7cc17769b53ff288d[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 5 17:01:49 2024 +0800
+
+    提交60
+
+[33mcommit 2b509933db977531a1627333d0c4ccedb93a215f[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 5 16:47:10 2024 +0800
+
+    提交59
+
+[33mcommit a10eae45f92a2fc48f37e0302deba06460c15cd4[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 5 11:53:29 2024 +0800
+
+    提交58
+
+[33mcommit 1db8a4935e7d5a0b8ef334efa55f8acf3e30e36c[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 5 11:24:01 2024 +0800
+
+    提交57
+
+[33mcommit 1c873d726ca068fb36fa2500602433b007ad2e15[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 5 11:13:22 2024 +0800
+
+    提交56
+
+[33mcommit e0a719cca202da262840e395b1833050786ffdbb[m
+Author: fulage <fulage@ewan.cn>
+Date:   Tue Nov 5 11:02:21 2024 +0800
+
+    提交55
+
+[33mcommit 2c09742b9cf69f5335ee8853b33ace9cb777a849[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 4 10:52:31 2024 +0800
+
+    提交54
+
+[33mcommit 47daa7af72c328cbbf2bd7ca74e9bb382e6155e0[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 4 10:47:24 2024 +0800
+
+    提交53
+
+[33mcommit 2acc63b829c83305dced91e10727c89a568a491c[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 4 10:00:47 2024 +0800
+
+    提交52
+
+[33mcommit 8f41d255243451dcf812959fffbbc4a545f938f0[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 4 09:50:17 2024 +0800
+
+    提交51
+
+[33mcommit 84a788e6bf5b1672666a36b7f8e4167b27da74e1[m
+Author: fulage <fulage@ewan.cn>
+Date:   Mon Nov 4 09:30:13 2024 +0800
+
+    提交50
+
+[33mcommit 6014d55275d7e3bfb39f358a4fd72d175f74d3ba[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 18:06:51 2024 +0800
+
+    提交49
+
+[33mcommit 7dd659c3ee10cba7a0b78e8fb44a32d121e4b870[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 17:51:16 2024 +0800
+
+    提交48
+
+[33mcommit 21b2d3e8aa32b9fbef06d03c0f0a751830fc2d1d[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 17:31:52 2024 +0800
+
+    提交47
+
+[33mcommit c4274b52a69046993f20a58b438d13a9e0927428[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 17:26:02 2024 +0800
+
+    提交46
+
+[33mcommit d2edcbaa79185aa79e637a1f72463604b911d5e4[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 16:36:14 2024 +0800
+
+    提交45
+
+[33mcommit 1f3946410b8902075a1f921482c515e62fdfee1e[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 16:34:32 2024 +0800
+
+    提交45
+
+[33mcommit cd66635a9ab1d79eceada1dc9af5349731101037[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 16:34:06 2024 +0800
+
+    提交45
+
+[33mcommit 53a114d19c8e71a0a70940bf6673ae5bf5100fe9[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 16:22:20 2024 +0800
+
+    提交44
+
+[33mcommit 4f7d6ca7b88e88b2e639649aefaea382bb4b9adf[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 16:02:50 2024 +0800
+
+    提交43
+
+[33mcommit 22acb092e7c3b2df4aa51ffeebfdd8d67d1db6eb[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 15:29:47 2024 +0800
+
+    提交42
+
+[33mcommit 2a89ccb451a5544bf3219625afb4c3120c9cb974[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 15:10:30 2024 +0800
+
+    提交41
+
+[33mcommit 942781a407aad9a01a63f8fb01d71110c254a970[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 14:39:09 2024 +0800
+
+    提交40
+
+[33mcommit 5e2470efa0492f27724e1c422b7db6213b762a76[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 14:29:25 2024 +0800
+
+    提交39
+
+[33mcommit f1f7f81312c683d8a8bc0283a7b04d2c07173538[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 14:03:56 2024 +0800
+
+    提交38
+
+[33mcommit 594e9833c5c3be118a85a932cf0fd5b1f28d5475[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 11:54:29 2024 +0800
+
+    提交37
+
+[33mcommit a3ab730a1ac383671afa24953bcb0cb01db7f3ba[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 11:02:05 2024 +0800
+
+    提交36
+
+[33mcommit 36de1d2306b7eadf10b07bc7e2f44258f039eb1a[m
+Author: fulage <fulage@ewan.cn>
+Date:   Sat Nov 2 10:49:58 2024 +0800
+
+    提交35
