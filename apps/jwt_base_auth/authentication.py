@@ -19,17 +19,19 @@ class CustomJWTAuthentication(JWTAuthentication):  # 关键点：继承自 JWTAu
                     del request.META["HTTP_AUTHORIZATION"]
 
         # 如果标准头不存在或验证失败，尝试从 Token 头获取
-        token_header = request.data.get("header").get("token")
-        if token_header:
-            # 模拟标准 Authorization 头（注意添加 Bearer 前缀）
-            request.META["HTTP_AUTHORIZATION"] = f"Bearer {token_header}"
-            try:
-                return super().authenticate(request)
-            except AuthenticationFailed:
-                # 清理无效头
-                if "HTTP_AUTHORIZATION" in request.META:
-                    del request.META["HTTP_AUTHORIZATION"]
-                return None
+        header_data = request.data.get("header")
+        if header_data:
+            token_header = header_data.get("token")
+            if token_header:
+                # 模拟标准 Authorization 头（注意添加 Bearer 前缀）
+                request.META["HTTP_AUTHORIZATION"] = f"Bearer {token_header}"
+                try:
+                    return super().authenticate(request)
+                except AuthenticationFailed:
+                    # 清理无效头
+                    if "HTTP_AUTHORIZATION" in request.META:
+                        del request.META["HTTP_AUTHORIZATION"]
+                    return None
 
         # 无有效令牌
         return None
