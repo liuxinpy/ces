@@ -19,11 +19,11 @@ print("本地环境")
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": "local",
+        "NAME": "qa_platform",  # 注意是下划线，不是连字符
         "USER": "root",
         "PASSWORD": "pythonvip",
-        "HOST": "150.158.58.187",
-        "PORT": "4000",
+        "HOST": "localhost",
+        "PORT": "3306",
     }
 }
 # jwt配置
@@ -38,8 +38,8 @@ SIMPLE_JWT = {
 CORS_ALLOW_ALL_ORIGINS = True
 # celery的配置
 
-CELERY_BROKER_URL = "redis://redis:6379/7"
-CELERY_RESULT_BACKEND = "redis://:pythonvip@47.112.233.130:5100/8"
+CELERY_BROKER_URL = "redis://127.0.0.1:6379/7"
+CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/8"
 # 飞书secret
 FEISHU_SE = "j6id0ggmXf2p5DGhbSys3c"
 FEISHU_URL = (
