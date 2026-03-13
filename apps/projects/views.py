@@ -33,8 +33,8 @@ from testplans.feishu_secret import sonar_report_list, send_sonar_report_vchart
 from testplans.sonar_report_to_feishu_bot import SonarReport, process_history_data
 from .Aes_encrypt import encrypt
 from .filters import InterFacesFilterSet
-from .jenkins_interface import JenkinsApi
-from .nacos_link import EwanNacos
+# from .jenkins_interface import JenkinsApi
+# from .nacos_link import EwanNacos
 from .pagenation import FreeStyleResultsSetPagination
 from rest_framework.filters import OrderingFilter, SearchFilter
 
@@ -50,7 +50,8 @@ from users.models import User
 from .permissions import UserPermissions
 from .tasks import GitLabSshUrl, key_name
 
-jenkins = JenkinsApi()
+jenkins = None
+# jenkins = JenkinsApi()
 r = redis.from_url(settings.CELERY_BROKER_URL)
 
 
@@ -108,6 +109,8 @@ class ProjectViewSet(ModelViewSet):
     @action(methods=["get"], detail=False)
     def jenkins_search_project(self, request):
         query = request.GET.get("query")
+        if jenkins is None:
+            return Response({"msg": "Jenkins API not configured"})
         results = jenkins.jenkins_pro_query(query)
         return Response(results)
 
@@ -269,20 +272,23 @@ class ProjectViewSet(ModelViewSet):
 
     @action(methods=["get"], detail=False)
     def get_namespace_list(self, request):
-        space_list = EwanNacos().namespace_list
-        return Response(space_list, status=200)
+        return Response({"msg": "Nacos not configured"}, status=200)
+        # space_list = EwanNacos().namespace_list
+        # return Response(space_list, status=200)
 
     @action(methods=["get"], detail=False)
     def service_list(self, request):
-        services = EwanNacos().get_service_list(request.GET.get("space_name"))
-        return Response(services, status=200)
+        return Response({"msg": "Nacos not configured"}, status=200)
+        # services = EwanNacos().get_service_list(request.GET.get("space_name"))
+        # return Response(services, status=200)
 
     @action(methods=["get"], detail=False)
     def get_service_detail(self, request):
-        instance_detail = EwanNacos().get_service_detail(
-            request.GET.get("service_name"), request.GET.get("space_name")
-        )
-        return Response(instance_detail, status=200)
+        return Response({"msg": "Nacos not configured"}, status=200)
+        # instance_detail = EwanNacos().get_service_detail(
+        #     request.GET.get("service_name"), request.GET.get("space_name")
+        # )
+        # return Response(instance_detail, status=200)
 
 
 class InterFaceViewSet(ModelViewSet):

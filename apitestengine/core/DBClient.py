@@ -1,8 +1,16 @@
 import pymongo
 import pymysql
-import cx_Oracle
-import psycopg2
-import psycopg2.extras
+
+try:
+    import cx_Oracle
+except ImportError:
+    cx_Oracle = None
+
+try:
+    import psycopg2
+    import psycopg2.extras
+except ImportError:
+    psycopg2 = None
 
 """
 ============================
@@ -41,6 +49,8 @@ class DBOracle:
     """Oracle databases"""
 
     def __init__(self, user, name, ip):
+        if cx_Oracle is None:
+            raise ImportError("cx_Oracle module is not installed. Please install it to use Oracle database.")
         self.con = cx_Oracle.connect(user, name, ip).cursor()
 
     def execute_all(self, sql):
@@ -79,6 +89,8 @@ class DBPostgreSQL:
     """PostgreSQL databases"""
 
     def __init__(self, config):
+        if psycopg2 is None:
+            raise ImportError("psycopg2 module is not installed. Please install it to use PostgreSQL database.")
         self.con = psycopg2.connect(**config)
         self.cur = self.con.cursor(cursor_factory=psycopg2.extras.DictCursor)
 

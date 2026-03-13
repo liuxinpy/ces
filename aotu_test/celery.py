@@ -1,5 +1,19 @@
 import os
+import sys
+
+# 确保从安装的 celery 包导入，而不是当前目录的 celery.py
+from importlib import import_module
+
+# 临时移除当前目录，避免循环导入
+_current_dir = os.path.dirname(os.path.abspath(__file__))
+if _current_dir in sys.path:
+    sys.path.remove(_current_dir)
+
 from celery import Celery
+
+# 恢复路径
+if _current_dir not in sys.path:
+    sys.path.insert(0, _current_dir)
 
 from django.conf import settings
 

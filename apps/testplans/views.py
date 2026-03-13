@@ -33,11 +33,11 @@ from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.filters import OrderingFilter, SearchFilter
 
-from process_management.miigo_interfaces.base_interfaces import MiigoKeyWordsManager
+# from process_management.miigo_interfaces.base_interfaces import MiigoKeyWordsManager
 from projects.models import Project
-from projects.nacos_link import EwanNacos
+# from projects.nacos_link import EwanNacos
 from .aotu_jacoco_kwargs import get_gitlab_url, get_iteration_id, get_service_info, get_story_info
-from .miigo_interface import MiigoInterFaceManager
+# from .miigo_interface import MiigoInterFaceManager
 from .models import (
     TestStep,
     UploadFile,
@@ -76,18 +76,21 @@ from .tasks import (
 from reports.serializers import RecordSerializer
 from .pagenation import FreeStyleResultsSetPagination
 
-KW = MiigoKeyWordsManager()
+KW = None
+# KW = MiigoKeyWordsManager()
 
 logger = logging.getLogger("celery")
 # 示例使用
-try:
-    nacos = EwanNacos()
-
-except ValueError as e:
-    print(e)
+nacos = None
+# try:
+#     nacos = EwanNacos()
+# except ValueError as e:
+#     print(e)
 
 
 def get_miigo_name(id):
+    if KW is None:
+        return None
     queries = [
         {
             'project_key': '646db58ed9f5ced7a00069f6',
@@ -358,6 +361,8 @@ class CronTabTasksViewSet(ModelViewSet):
 
 
 def get_address_from_nacos(data):
+    if nacos is None:
+        return data.get("address")
     if data.get("nacos_service_name") and data.get("nacos_space_name"):
         address = nacos.get_service_detail(
             data.get("nacos_service_name"), data.get("nacos_space_name")
@@ -819,7 +824,10 @@ class LokiMeegoStoryViewSet(ModelViewSet):
     @action(methods=["post"], detail=False)
     def compensate_create_story(self, request):
         day_from = request.data.pop("from")
-        meego = MiigoInterFaceManager()
+        meego = None
+        # meego = MiigoInterFaceManager()
+        if meego is None:
+            return Response({"msg": "Miigo interface not configured", "code": 0}, status=status.HTTP_200_OK)
         results = meego.create_loki_story(request.data, day_from)
         if results.get("code"):
             return Response({"msg": "补偿成功", "code": 1}, status=status.HTTP_201_CREATED)

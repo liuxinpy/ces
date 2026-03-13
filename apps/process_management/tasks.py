@@ -10,17 +10,19 @@ from process_management.feishu_report import SendFeiShuReport
 from process_management.gitlab_interface import check_branch, check_test_branch, check_master_branch, HandleLog, \
     get_project_id_by_name, check_merge_branch, is_branch_exists, get_branch_latest_log, is_merged_by_log, \
     is_merged_by_merge_requests, utc2local
-from process_management.miigo_interfaces.base_interfaces import MiigoKeyWordsManager
-from process_management.miigo_interfaces.base_log import CaseRunLog
+# from process_management.miigo_interfaces.base_interfaces import MiigoKeyWordsManager
+# from process_management.miigo_interfaces.base_log import CaseRunLog
 from process_management.models import ProcessReport
 from datetime import datetime, timedelta
-from projects.jenkins_interface import JenkinsApi
-from process_management.miigo_datas import domain_dict
+# from projects.jenkins_interface import JenkinsApi
+# from process_management.miigo_datas import domain_dict
+domain_dict = {}
 
 from apps.process_management.gitlab_interface import get_branch_latest_log_new
 from apps.process_management.miigo_datas import feishu_user_id_dict, user_white_list, project_white_list
 
-KW = MiigoKeyWordsManager()
+KW = None
+# KW = MiigoKeyWordsManager()
 logger = logging.getLogger('celery')
 
 
@@ -29,7 +31,8 @@ def run_check(project_key, work_item_type_key, rules, pk, sign=False, feishu_hos
               open_feishu_msg_sign=False):
     global log
     instance = ProcessReport.objects.get(pk=pk)
-    log = CaseRunLog(instance)
+    log = None
+    # log = CaseRunLog(instance)
     setattr(HandleLog, 'log', log)
     logger.info(f'开始执行流程检测rules = {rules}')
 
@@ -533,7 +536,8 @@ def run_check(project_key, work_item_type_key, rules, pk, sign=False, feishu_hos
                                 project_ids = get_project_id_by_name(project)
                                 if not project_ids:
                                     # 判断一下是否填了jenkins的工程名，进行转换
-                                    jenkins_obj = JenkinsApi().get_project_parameters(project_name=project)
+                                    # jenkins_obj = JenkinsApi().get_project_parameters(project_name=project)
+                                    jenkins_obj = {}
                                     if 'GitLabURL' in jenkins_obj:
                                         gitlab_url = jenkins_obj.get("GitLabURL")
                                         project_new = gitlab_url[gitlab_url.rfind('/') + 1:gitlab_url.rfind('.')]

@@ -49,7 +49,7 @@ from .feishu_secret import (
     sonar_report_list_redis,
     check_uuid_in_redis_for_sonar,
 )
-from .get_nacos_config import EwanNacos
+# from .get_nacos_config import EwanNacos
 from .jacoco_report_to_feishu_bot import (
     SendJacocoReport,
     jacoco_report_list,
@@ -579,12 +579,16 @@ def create_loki_meego_story(pk=None, env_id=None, tester=None, feishu_config=Non
     env = plan_args.get("env")
     if not env: return
 
-    nacos = EwanNacos()
+    nacos = None
+    # nacos = EwanNacos()
     base_url = "https://loki-grafana.ewan.cn"
     username = settings.LOKI_USERNAME
     password = settings.LOKI_PASSWORD
-    dashboard_titles = nacos.get_nacos_config("loki_dashboard_config", "DEFAULT_GROUP").get("dash_board")
-    away_day = nacos.get_nacos_config("loki_dashboard_config", "DEFAULT_GROUP").get("away_day")
+    dashboard_titles = []
+    away_day = 7
+    if nacos:
+        dashboard_titles = nacos.get_nacos_config("loki_dashboard_config", "DEFAULT_GROUP").get("dash_board")
+        away_day = nacos.get_nacos_config("loki_dashboard_config", "DEFAULT_GROUP").get("away_day")
     client = GrafanaClient(base_url, username, password, away_day)
     results = client.fetch_error_counts(
         dashboard_titles=dashboard_titles,
